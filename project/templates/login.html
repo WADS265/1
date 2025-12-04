@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政企智能舆情分析报告生成智能体应用系统 - 登录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='layui/css/layui.css') }}">
+</head>
+<body style="background-color: #f5f5f5;">
+    <div class="layui-container">
+        <div class="layui-row" style="margin-top: 10%;">
+            <div class="layui-col-md4 layui-col-md-offset4">
+                <div class="layui-card">
+                    <div class="layui-card-header" style="text-align: center; font-size: 20px;">
+                        政企智能舆情分析报告生成智能体应用系统
+                    </div>
+                    <div class="layui-card-body">
+                        <form class="layui-form" action="/login" method="post">
+                            <div class="layui-form-item">
+                                <label class="layui-form-label">用户名</label>
+                                <div class="layui-input-block">
+                                    <input type="text" name="username" required  lay-verify="required" placeholder="请输入用户名" autocomplete="off" class="layui-input">
+                                </div>
+                            </div>
+                            <div class="layui-form-item">
+                                <label class="layui-form-label">密码</label>
+                                <div class="layui-input-block">
+                                    <input type="password" name="password" required lay-verify="required" placeholder="请输入密码" autocomplete="off" class="layui-input">
+                                </div>
+                            </div>
+                            {% if error %}
+                            <div class="layui-form-item">
+                                <div class="layui-input-block">
+                                    <div class="layui-form-mid layui-word-aux" style="color: #FF5722;">{{ error }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            <div class="layui-form-item">
+                                <div class="layui-input-block">
+                                    <button class="layui-btn" lay-submit lay-filter="login">登录</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='layui/layui.js') }}"></script>
+    <script>
+        // 加载 layui 的 form 模块
+        layui.use('form', function() {
+            var form = layui.form;
+        });
+    </script>
+</body>
+</html>

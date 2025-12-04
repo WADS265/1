@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政企智能舆情分析报告生成智能体应用系统 - 角色管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='layui/css/layui.css') }}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .layui-layout-admin .layui-header {
+            background-color: #1E9FFF;
+        }
+        .layui-layout-admin .layui-header .layui-nav-item {
+            line-height: 60px;
+        }
+        .layui-layout-admin .layui-header .layui-nav-item a {
+            color: #fff;
+        }
+        .layui-layout-admin .layui-header .layui-nav-item a:hover {
+            background-color: #1C86EE;
+        }
+        .layui-layout-admin .layui-side {
+            background-color: #2F4056;
+        }
+        .layui-layout-admin .layui-side .layui-nav {
+            background-color: transparent;
+        }
+        .layui-layout-admin .layui-side .layui-nav .layui-nav-item a {
+            color: #fff;
+        }
+        .layui-layout-admin .layui-side .layui-nav .layui-nav-item a:hover {
+            background-color: #3A506B;
+        }
+        .layui-layout-admin .layui-side .layui-nav .layui-nav-item.layui-this a {
+            background-color: #1E9FFF;
+        }
+        .layui-layout-admin .layui-body {
+            padding: 15px;
+        }
+        .admin-content {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .table-toolbar {
+            margin-bottom: 15px;
+        }
+        .table-toolbar .layui-btn-group {
+            margin-right: 15px;
+        }
+        .table-toolbar .layui-input-inline {
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-layout layui-layout-admin">
+        <!-- 头部 -->
+        <div class="layui-header">
+            <div class="layui-logo">政企智能舆情分析报告生成智能体应用系统</div>
+            <ul class="layui-nav layui-layout-right">
+                <li class="layui-nav-item">
+                    <a href="javascript:;">
+                        <img src="{{ url_for('static', filename='images/user.jpg') }}" class="layui-nav-img">
+                        {{ session['username'] }}
+                    </a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="/logout">退出登录</a></dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+        <!-- 侧边栏 -->
+        <div class="layui-side">
+            <div class="layui-side-scroll">
+                <ul class="layui-nav layui-nav-tree" lay-filter="test">
+                    <li class="layui-nav-item">
+                        <a href="/admin/users" lay-tips="用户管理" lay-direction="2">
+                            <i class="layui-icon layui-icon-user"></i>
+                            <span>用户管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item layui-this">
+                        <a href="/admin/roles" lay-tips="角色管理" lay-direction="2">
+                            <i class="layui-icon layui-icon-group"></i>
+                            <span>角色管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;" lay-tips="系统设置" lay-direction="2">
+                            <i class="layui-icon layui-icon-set"></i>
+                            <span>系统设置</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- 内容区域 -->
+        <div class="layui-body">
+            <div class="admin-content">
+                <h3>角色管理</h3>
+                <!-- 工具栏 -->
+                <div class="table-toolbar">
+                    <div class="layui-btn-group">
+                        <button class="layui-btn layui-btn-primary" data-type="add"><i class="layui-icon layui-icon-add-1"></i> 添加角色</button>
+                    </div>
+                    <div class="layui-input-inline">
+                        <input type="text" name="search" placeholder="请输入角色名称" autocomplete="off" class="layui-input">
+                    </div>
+                    <button class="layui-btn" data-type="search"><i class="layui-icon layui-icon-search"></i> 搜索</button>
+                </div>
+                <!-- 表格 -->
+                <table class="layui-table" id="roleTable" lay-filter="roleTable">
+                    <thead>
+                        <tr>
+                            <th lay-data="{field:'id', width:80, sort:true}">ID</th>
+                            <th lay-data="{field:'name', width:120}">角色名称</th>
+                            <th lay-data="{field:'description', width:300}">角色描述</th>
+                            <th lay-data="{field:'operation', width:200, toolbar:'#operationBar'}">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for role in roles %}
+                        <tr>
+                            <td>{{ role.id }}</td>
+                            <td>{{ role.name }}</td>
+                            <td>{{ role.description }}</td>
+                            <td></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- 底部 -->
+        <div class="layui-footer">
+            政企智能舆情分析报告生成智能体应用系统 © 2025
+        </div>
+    </div>
+    <!-- 操作栏模板 -->
+    <script type="text/html" id="operationBar">
+        <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+        <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="delete">删除</a>
+    </script>
+    <!-- 添加角色模态框 -->
+    <div class="layui-layer layui-layer-modal layui-layer-close layui-layer-btm" id="addRoleModal" style="display: none;">
+        <div class="layui-layer-title">添加角色</div>
+        <div class="layui-layer-content">
+            <form class="layui-form" action="/admin/roles/add" method="post">
+                <div class="layui-form-item">
+                    <label class="layui-form-label">角色名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="name" required  lay-verify="required" placeholder="请输入角色名称" autocomplete="off" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">角色描述</label>
+                    <div class="layui-input-block">
+                        <textarea name="description" placeholder="请输入角色描述" class="layui-textarea"></textarea>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="addRole">添加</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                        <button type="button" class="layui-btn layui-btn-danger" onclick="layer.closeAll()">关闭</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='layui/layui.js') }}"></script>
+    <script>
+        // 加载 layui 的 element、table 和 layer 模块
+        layui.use(['element', 'table', 'layer', 'form'], function() {
+            var element = layui.element;
+            var table = layui.table;
+            var layer = layui.layer;
+            var form = layui.form;
+
+            // 渲染表格
+            table.render({
+                elem: '#roleTable',
+                height: 'full-200',
+                page: true,
+                limit: 10,
+                limits: [10, 20, 30, 40, 50],
+                cols: [[
+                    {field: 'id', width: 80, sort: true, title: 'ID'},
+                    {field: 'name', width: 120, title: '角色名称'},
+                    {field: 'description', width: 300, title: '角色描述'},
+                    {field: 'operation', width: 200, toolbar: '#operationBar', title: '操作'}
+                ]]
+            });
+
+            // 监听表格行工具事件
+            table.on('tool(roleTable)', function(obj) {
+                var data = obj.data;
+                if (obj.event === 'edit') {
+                    // 编辑角色
+                    layer.open({
+                        type: 2,
+                        title: '编辑角色',
+                        content: '/admin/roles/edit/' + data.id,
+                        area: ['500px', '300px'],
+                        btn: ['保存', '关闭'],
+                        yes: function(index, layero) {
+                            // 保存角色
+                            var iframeWin = window[layero.find('iframe')[0]['name']];
+                            iframeWin.layui.form.on('submit(editRole)', function(data) {
+                                // 提交表单
+                                $.ajax({
+                                    url: '/admin/roles/edit/' + data.id,
+                                    type: 'POST',
+                                    data: data.field,
+                                    success: function() {
+                                        layer.close(index);
+                                        table.reload('roleTable');
+                                    }
+                                });
+                                return false;
+                            });
+                            iframeWin.layui.form.render();
+                            iframeWin.document.getElementById('editRoleForm').submit();
+                        },
+                        btn2: function(index) {
+                            layer.close(index);
+                        }
+                    });
+                } else if (obj.event === 'delete') {
+                    // 删除角色
+                    layer.confirm('确定要删除角色 ' + data.name + ' 吗？', function(index) {
+                        // 发送删除请求
+                        $.ajax({
+                            url: '/admin/roles/delete/' + data.id,
+                            type: 'GET',
+                            success: function() {
+                                layer.close(index);
+                                table.reload('roleTable');
+                            }
+                        });
+                    });
+                }
+            });
+
+            // 监听工具栏事件
+            $('.table-toolbar .layui-btn').on('click', function() {
+                var type = $(this).data('type');
+                if (type === 'add') {
+                    // 打开添加角色模态框
+                    layer.open({
+                        type: 1,
+                        title: '添加角色',
+                        content: $('#addRoleModal'),
+                        area: ['500px', '300px'],
+                        btn: ['添加', '关闭'],
+                        yes: function(index, layero) {
+                            // 提交表单
+                            layero.find('form').submit();
+                        },
+                        btn2: function(index) {
+                            layer.close(index);
+                        }
+                    });
+                } else if (type === 'search') {
+                    // 搜索角色
+                    var search = $('input[name="search"]').val();
+                    table.reload('roleTable', {
+                        where: {
+                            search: search
+                        }
+                    });
+                }
+            });
+
+            // 监听添加角色表单提交
+            form.on('submit(addRole)', function(data) {
+                // 提交表单
+                $.ajax({
+                    url: '/admin/roles/add',
+                    type: 'POST',
+                    data: data.field,
+                    success: function() {
+                        layer.closeAll();
+                        table.reload('roleTable');
+                    }
+                });
+                return false;
+            });
+        });
+    </script>
+</body>
+</html>

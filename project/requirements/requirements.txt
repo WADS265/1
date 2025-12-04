@@ -1,0 +1,14 @@
+# Flask框架依赖
+Flask==2.3.3
+
+# Flask数据库扩展
+Flask-SQLAlchemy==3.0.5
+
+# 数据库连接库（SQLite不需要额外依赖）
+
+# 其他可能需要的依赖
+Werkzeug==2.3.7
+Jinja2==3.1.2
+MarkupSafe==2.1.3
+itsdangerous==2.1.2
+click==8.1.7

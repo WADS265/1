@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask + Layui 测试页面</title>
+    
+    <!-- 引入Layui CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='layui/css/layui.css') }}">
+</head>
+<body>
+    <div class="layui-container" style="margin-top: 50px;">
+        <div class="layui-row">
+            <div class="layui-col-md6 layui-col-md-offset3">
+                <div class="layui-card">
+                    <div class="layui-card-header">
+                        <h2 style="text-align: center;">欢迎使用 Flask + Layui 框架</h2>
+                    </div>
+                    <div class="layui-card-body">
+                        <p style="text-align: center; font-size: 18px; margin-bottom: 30px;">
+                            这是一个简单的测试页面，验证框架是否正常运行。
+                        </p>
+                        
+                        <div style="text-align: center;">
+                            <button class="layui-btn layui-btn-primary">
+                                <i class="layui-icon layui-icon-face-smile"></i>
+                                微笑按钮
+                            </button>
+                            
+                            <button class="layui-btn layui-btn-normal" style="margin-left: 20px;">
+                                <i class="layui-icon layui-icon-heart-fill"></i>
+                                喜欢按钮
+                            </button>
+                        </div>
+                        
+                        <div style="margin-top: 50px; text-align: center; color: #999;">
+                            <p>技术栈：B/S + Layui + Python3 + Flask + SQLite</p>
+                            <p>当前时间：{{ current_time }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入Layui JS -->
+    <script src="{{ url_for('static', filename='layui/layui.js') }}"></script>
+    
+    <script>
+        // 初始化Layui
+        layui.use(['layer', 'form'], function() {
+            var layer = layui.layer;
+            
+            // 页面加载完成后显示欢迎信息
+            layer.msg('欢迎使用 Flask + Layui 框架！', {
+                icon: 6,
+                time: 3000
+            });
+        });
+    </script>
+</body>
+</html>

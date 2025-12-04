@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政企智能舆情分析报告生成智能体应用系统 - 后台管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='layui/css/layui.css') }}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .layui-layout-admin .layui-header {
+            background-color: #1E9FFF;
+        }
+        .layui-layout-admin .layui-header .layui-nav-item {
+            line-height: 60px;
+        }
+        .layui-layout-admin .layui-header .layui-nav-item a {
+            color: #fff;
+        }
+        .layui-layout-admin .layui-header .layui-nav-item a:hover {
+            background-color: #1C86EE;
+        }
+        .layui-layout-admin .layui-side {
+            background-color: #2F4056;
+        }
+        .layui-layout-admin .layui-side .layui-nav {
+            background-color: transparent;
+        }
+        .layui-layout-admin .layui-side .layui-nav .layui-nav-item a {
+            color: #fff;
+        }
+        .layui-layout-admin .layui-side .layui-nav .layui-nav-item a:hover {
+            background-color: #3A506B;
+        }
+        .layui-layout-admin .layui-side .layui-nav .layui-nav-item.layui-this a {
+            background-color: #1E9FFF;
+        }
+        .layui-layout-admin .layui-body {
+            padding: 15px;
+        }
+        .admin-content {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-layout layui-layout-admin">
+        <!-- 头部 -->
+        <div class="layui-header">
+            <div class="layui-logo">政企智能舆情分析报告生成智能体应用系统</div>
+            <ul class="layui-nav layui-layout-right">
+                <li class="layui-nav-item">
+                    <a href="javascript:;">
+                        <img src="{{ url_for('static', filename='images/user.jpg') }}" class="layui-nav-img">
+                        {{ session['username'] }}
+                    </a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="/logout">退出登录</a></dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+        <!-- 侧边栏 -->
+        <div class="layui-side">
+            <div class="layui-side-scroll">
+                <ul class="layui-nav layui-nav-tree" lay-filter="test">
+                    <li class="layui-nav-item layui-this">
+                        <a href="/admin/users" lay-tips="用户管理" lay-direction="2">
+                            <i class="layui-icon layui-icon-user"></i>
+                            <span>用户管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/roles" lay-tips="角色管理" lay-direction="2">
+                            <i class="layui-icon layui-icon-group"></i>
+                            <span>角色管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/settings" lay-tips="系统设置" lay-direction="2">
+                            <i class="layui-icon layui-icon-set"></i>
+                            <span>系统设置</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/scraper" lay-tips="数据抓取" lay-direction="2">
+                            <i class="layui-icon layui-icon-refresh"></i>
+                            <span>数据抓取</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- 内容区域 -->
+        <div class="layui-body">
+            <!-- 内容将通过路由加载 -->
+        </div>
+        <!-- 底部 -->
+        <div class="layui-footer">
+            政企智能舆情分析报告生成智能体应用系统 © 2025
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='layui/layui.js') }}"></script>
+    <script>
+        // 加载 layui 的 layout 和 element 模块
+        layui.use(['layout', 'element'], function() {
+            var element = layui.element;
+        });
+    </script>
+</body>
+</html>
